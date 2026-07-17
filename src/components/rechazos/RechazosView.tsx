@@ -14,13 +14,11 @@ import {
   fmtImporte,
   type Rechazo,
 } from "../../lib/rechazos";
-import ReportesRechazos from "./ReportesRechazos";
 
 export default function RechazosView() {
   const [rechazos, setRechazos] = useState<Rechazo[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [verReportes, setVerReportes] = useState(false);
 
   const [vendedor, setVendedor] = useState("");
   const [repartidor, setRepartidor] = useState("");
@@ -138,20 +136,11 @@ export default function RechazosView() {
             </button>
           )}
           {!error && rechazos.length > 0 && (
-            <>
-              <span className="count-pill">
-                {filtrados.length} {filtrados.length === 1 ? "registro" : "registros"}
-              </span>
-              <button type="button" className="btn btn--primary btn--md" onClick={() => setVerReportes(true)}>
-                Ver reportes
-              </button>
-            </>
+            <span className="count-pill">
+              {filtrados.length} {filtrados.length === 1 ? "registro" : "registros"}
+            </span>
           )}
         </div>
-
-        {verReportes && (
-          <ReportesRechazos rechazos={filtrados} onClose={() => setVerReportes(false)} />
-        )}
 
         {loading && rechazos.length === 0 && (
           <div className="skel-list" aria-hidden>

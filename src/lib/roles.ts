@@ -5,10 +5,9 @@
 //  autenticar, cada rol aterriza en la vista que le corresponde.
 //
 //  Roles:
-//    - superadmin    → acceso total (dashboard + portal mayorista).
+//    - superadmin    → acceso total al dashboard.
 //    - administracion → dashboard, solo módulos de Solicitudes (Altas/Bajas/Modificaciones).
 //    - deposito      → dashboard, solo Rechazos y Vencimientos.
-//    - mayorista     → solo el portal mayorista.
 //
 //  El detalle de qué módulos ve cada rol dentro de /dashboard vive en
 //  src/lib/permisos.ts.
@@ -19,7 +18,7 @@
 //    3) Protegé la página con <AuthGate rolesPermitidos={[...]}>.
 // ─────────────────────────────────────────────────────────────
 
-export const ROLES = ["superadmin", "administracion", "deposito", "mayorista"] as const;
+export const ROLES = ["superadmin", "administracion", "deposito"] as const;
 export type Rol = (typeof ROLES)[number];
 
 /** Ruta del módulo de login (única para toda la app). */
@@ -27,16 +26,14 @@ export const RUTA_LOGIN = "/login";
 
 /**
  * Vista "home" de cada rol: a dónde se redirige al iniciar sesión.
- *   - superadmin    → portal mayorista (tiene acceso a todo; entra acá por defecto).
+ *   - superadmin    → dashboard.
  *   - administracion → dashboard.
  *   - deposito      → dashboard.
- *   - mayorista     → portal mayorista.
  */
 export const RUTA_POR_ROL: Record<Rol, string> = {
-  superadmin: "/mayorista",
+  superadmin: "/dashboard",
   administracion: "/dashboard",
   deposito: "/dashboard",
-  mayorista: "/mayorista",
 };
 
 /** Ruta destino para un rol. Si no está mapeado, vuelve al login. */

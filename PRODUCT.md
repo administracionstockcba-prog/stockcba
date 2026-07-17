@@ -6,9 +6,9 @@ product
 
 ## Users
 
-Equipo interno de **Stock Distribuciones** (distribuidora mayorista). Dos roles:
-- **Vendedores**: usan el portal mayorista (presupuestos, lista de precios, mapa de visitas) y cargan altas de clientes desde el celular, muchas veces en la calle.
+Equipo interno de **Stock Distribuciones** (distribuidora mayorista):
 - **Administración**: revisa y gestiona las altas/bajas/modificaciones de clientes desde un dashboard, principalmente en escritorio pero también desde el teléfono.
+- Cualquiera con el link puede cargar una alta de cliente desde el celular, muchas veces en la calle.
 
 El contexto típico es de uso frecuente y prolongado durante la jornada laboral: cargar datos rápido, encontrarlos rápido, no pelear con la interfaz.
 

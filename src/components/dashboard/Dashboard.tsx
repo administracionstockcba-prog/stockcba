@@ -16,6 +16,7 @@ import { tieneAcceso, type Modulo } from "../../lib/permisos";
 import SolicitudesView from "../clientes/SolicitudesView";
 import RechazosView from "../rechazos/RechazosView";
 import RechazoCargaForm from "../rechazos/RechazoCargaForm";
+import ReportesView from "../rechazos/ReportesView";
 import VencimientosView from "../vencimientos/VencimientosView";
 
 interface Props {
@@ -23,7 +24,8 @@ interface Props {
   signOut: () => Promise<void>;
 }
 
-type Seccion = Condicion | "RECHAZOS" | "RECHAZOS_CARGA" | "VENC_ABM" | "VENC_VER";
+type Seccion = Condicion | "RECHAZOS" | "RECHAZOS_CARGA" | "REPORTES" | "VENC_ABM" | "VENC_VER";
+type GrupoId = "ADMINISTRACION" | "DEPOSITO";
 
 const SECCION_A_MODULO: Record<Seccion, Modulo> = {
   ALTA: "ALTA",
@@ -31,6 +33,7 @@ const SECCION_A_MODULO: Record<Seccion, Modulo> = {
   MODIFICACION: "MODIFICACION",
   RECHAZOS: "RECHAZOS",
   RECHAZOS_CARGA: "RECHAZOS",
+  REPORTES: "RECHAZOS",
   VENC_ABM: "VENCIMIENTOS",
   VENC_VER: "VENCIMIENTOS",
 };
@@ -39,10 +42,11 @@ const TITULO_SECCION: Record<Seccion, string> = {
   ALTA: "Altas",
   BAJA: "Bajas",
   MODIFICACION: "Modificaciones",
-  RECHAZOS: "Rechazos",
+  RECHAZOS: "Historial de rechazos",
   RECHAZOS_CARGA: "Cargar rechazo",
-  VENC_ABM: "ABM Vencimientos",
-  VENC_VER: "Ver Vencimientos",
+  REPORTES: "Reportes",
+  VENC_ABM: "Cargar vencimientos",
+  VENC_VER: "Lista de vencimientos",
 };
 
 const ICONO_COND: Record<Condicion, ReactNode> = {
@@ -57,12 +61,16 @@ export default function Dashboard({ perfil, signOut }: Props) {
     return (guardado as Seccion) ?? "ALTA";
   });
   const [menuAbierto, setMenuAbierto] = useState(false);
-  const [vencAbierto, setVencAbierto] = useState(() => seccion === "VENC_ABM" || seccion === "VENC_VER");
+  const [grupoAbierto, setGrupoAbierto] = useState<GrupoId | null>(null);
 
   function cambiarSeccion(s: Seccion) {
     sessionStorage.setItem("dashboard_seccion", s);
     setSeccion(s);
     setMenuAbierto(false);
+  }
+
+  function alternarGrupo(g: GrupoId) {
+    setGrupoAbierto((prev) => (prev === g ? null : g));
   }
 
   // La lista de clientes solo hace falta para las secciones de Solicitudes,
@@ -121,49 +129,62 @@ export default function Dashboard({ perfil, signOut }: Props) {
           </button>
         </div>
 
-        <div className="side__label">Solicitudes</div>
-        {CONDICIONES.map((c) => (
-          <button
-            key={c}
-            className="nav-item"
-            aria-current={seccion === c}
-            onClick={() => cambiarSeccion(c)}
-          >
-            <span className="nav-item__ico">{ICONO_COND[c]}</span>
-            <span className="nav-item__txt">{CONDICION_LABEL[c]}s</span>
-            {tieneAcceso(perfil.rol, c) && <span className="nav-item__count">{conteos[c]}</span>}
-          </button>
-        ))}
-
-        <div className="side__label">Depósito</div>
-        <button className="nav-item" aria-current={seccion === "RECHAZOS"} onClick={() => cambiarSeccion("RECHAZOS")}>
-          <span className="nav-item__ico"><IconAlert /></span>
-          <span className="nav-item__txt">Rechazos</span>
-        </button>
-        <button className="nav-item" aria-current={seccion === "RECHAZOS_CARGA"} onClick={() => cambiarSeccion("RECHAZOS_CARGA")}>
-          <span className="nav-item__ico"><IconPlus /></span>
-          <span className="nav-item__txt">Cargar rechazo</span>
-        </button>
-
-        <div className="side__label">Vencimientos</div>
         <button
-          className="nav-item nav-item--group"
-          aria-expanded={vencAbierto}
-          onClick={() => setVencAbierto((v) => !v)}
+          type="button"
+          className="nav-group__head"
+          aria-expanded={grupoAbierto === "ADMINISTRACION"}
+          onClick={() => alternarGrupo("ADMINISTRACION")}
         >
-          <span className="nav-item__ico"><IconCalendar /></span>
-          <span className="nav-item__txt">Vencimientos</span>
-          <span className={`nav-item__chev${vencAbierto ? " nav-item__chev--open" : ""}`}><IconChevron /></span>
+          Administración
+          <span className={`nav-group__chev${grupoAbierto === "ADMINISTRACION" ? " nav-group__chev--open" : ""}`}><IconChevron /></span>
         </button>
-        {vencAbierto && (
-          <div className="nav-sub">
+        {grupoAbierto === "ADMINISTRACION" && (
+          <div className="nav-group__items">
+            {CONDICIONES.map((c) => (
+              <button
+                key={c}
+                className="nav-item"
+                aria-current={seccion === c}
+                onClick={() => cambiarSeccion(c)}
+              >
+                <span className="nav-item__ico">{ICONO_COND[c]}</span>
+                <span className="nav-item__txt">{CONDICION_LABEL[c]}s</span>
+                {tieneAcceso(perfil.rol, c) && <span className="nav-item__count">{conteos[c]}</span>}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <button
+          type="button"
+          className="nav-group__head"
+          aria-expanded={grupoAbierto === "DEPOSITO"}
+          onClick={() => alternarGrupo("DEPOSITO")}
+        >
+          Depósito
+          <span className={`nav-group__chev${grupoAbierto === "DEPOSITO" ? " nav-group__chev--open" : ""}`}><IconChevron /></span>
+        </button>
+        {grupoAbierto === "DEPOSITO" && (
+          <div className="nav-group__items">
+            <button className="nav-item" aria-current={seccion === "RECHAZOS_CARGA"} onClick={() => cambiarSeccion("RECHAZOS_CARGA")}>
+              <span className="nav-item__ico"><IconPlus /></span>
+              <span className="nav-item__txt">Cargar rechazos</span>
+            </button>
+            <button className="nav-item" aria-current={seccion === "RECHAZOS"} onClick={() => cambiarSeccion("RECHAZOS")}>
+              <span className="nav-item__ico"><IconAlert /></span>
+              <span className="nav-item__txt">Historial de rechazos</span>
+            </button>
+            <button className="nav-item" aria-current={seccion === "REPORTES"} onClick={() => cambiarSeccion("REPORTES")}>
+              <span className="nav-item__ico"><IconGrid /></span>
+              <span className="nav-item__txt">Reportes</span>
+            </button>
             <button className="nav-item" aria-current={seccion === "VENC_ABM"} onClick={() => cambiarSeccion("VENC_ABM")}>
               <span className="nav-item__ico"><IconEdit /></span>
-              <span className="nav-item__txt">ABM Vencimientos</span>
+              <span className="nav-item__txt">Cargar vencimientos</span>
             </button>
             <button className="nav-item" aria-current={seccion === "VENC_VER"} onClick={() => cambiarSeccion("VENC_VER")}>
-              <span className="nav-item__ico"><IconGrid /></span>
-              <span className="nav-item__txt">Ver Vencimientos</span>
+              <span className="nav-item__ico"><IconCalendar /></span>
+              <span className="nav-item__txt">Lista de vencimientos</span>
             </button>
           </div>
         )}
@@ -174,12 +195,6 @@ export default function Dashboard({ perfil, signOut }: Props) {
             <span className="nav-item__ico"><IconPlus /></span>
             <span className="nav-item__txt">Nueva solicitud</span>
           </a>
-          {perfil.rol === "superadmin" && (
-            <a className="nav-item" href="/mayorista">
-              <span className="nav-item__ico"><IconStore /></span>
-              <span className="nav-item__txt">Portal Mayorista</span>
-            </a>
-          )}
           <button className="nav-item" onClick={() => signOut()}>
             <span className="nav-item__ico"><IconLogout /></span>
             <span className="nav-item__txt">Cerrar sesión</span>
@@ -209,6 +224,8 @@ export default function Dashboard({ perfil, signOut }: Props) {
           <RechazosView />
         ) : seccion === "RECHAZOS_CARGA" ? (
           <RechazoCargaForm embebido />
+        ) : seccion === "REPORTES" ? (
+          <ReportesView />
         ) : seccion === "VENC_ABM" || seccion === "VENC_VER" ? (
           <VencimientosView vista={seccion === "VENC_ABM" ? "ABM" : "VER"} />
         ) : (
@@ -256,9 +273,6 @@ function IconEdit() {
 }
 function IconLogout() {
   return <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="M16 17l5-5-5-5M21 12H9" /></svg>;
-}
-function IconStore() {
-  return <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9l1.5-5h15L21 9M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9M3 9h18" /></svg>;
 }
 function IconAlert() {
   return <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" /><path d="M12 9v4M12 17h.01" /></svg>;

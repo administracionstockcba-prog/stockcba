@@ -11,12 +11,11 @@ import type { Rol } from "./roles";
 export const MODULOS = ["ALTA", "BAJA", "MODIFICACION", "RECHAZOS", "VENCIMIENTOS"] as const;
 export type Modulo = (typeof MODULOS)[number];
 
-/** Módulos visibles/operables por rol. Roles no listados (ej. mayorista) no ven ninguno. */
+/** Módulos visibles/operables por rol. */
 export const MODULOS_POR_ROL: Record<Rol, Modulo[]> = {
   superadmin: ["ALTA", "BAJA", "MODIFICACION", "RECHAZOS", "VENCIMIENTOS"],
   administracion: ["ALTA", "BAJA", "MODIFICACION", "RECHAZOS"],
   deposito: ["RECHAZOS", "VENCIMIENTOS"],
-  mayorista: [],
 };
 
 export function tieneAcceso(rol: Rol, modulo: Modulo): boolean {

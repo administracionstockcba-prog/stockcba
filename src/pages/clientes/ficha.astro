@@ -1,0 +1,26 @@
+---
+// Ficha completa del cliente (/clientes/ficha?id=…). Solo admin.
+// El gateo por rol vive en AppFicha (AuthGate).
+import AppFicha from "../../components/clientes/AppFicha";
+import "../../styles/auth.css";
+import "../../styles/clientes.css";
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stock Distribuciones — Ficha de cliente</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/png" href="/img/stock_logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <AppFicha client:load />
+  </body>
+</html>

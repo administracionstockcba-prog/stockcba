@@ -1,0 +1,186 @@
+/* =============================================
+   MÓDULO VENCIMIENTOS — estilos específicos
+   Reutiliza el sistema de diseño de clientes.css
+   (.dash/.side/.nav-item/.content-head/.toolbar/.table/.cards).
+   ============================================= */
+
+/* ── Dropdown de búsqueda de productos (ABM) ── */
+.venc-search-wrap { position: relative; }
+.venc-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: var(--z-sticky);
+  background: var(--surface);
+  border: 1.5px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 6px;
+}
+.venc-dropdown__item {
+  appearance: none;
+  width: 100%;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+.venc-dropdown__item:hover { background: var(--brand-soft); }
+.venc-dropdown__text { font-size: 14px; font-weight: 600; color: var(--ink); }
+.venc-dropdown__text strong { color: var(--brand-ink); }
+.venc-dropdown__codigo { font-size: 12px; font-weight: 700; color: var(--ink-3); }
+.venc-dropdown__empty { padding: 14px 12px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+.venc-dropdown__loading { display: flex; gap: 5px; padding: 14px 12px; }
+.venc-dropdown__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); animation: venc-blink 1s infinite ease-in-out; }
+.venc-dropdown__dot:nth-child(2) { animation-delay: .15s; }
+.venc-dropdown__dot:nth-child(3) { animation-delay: .3s; }
+@keyframes venc-blink { 0%, 80%, 100% { opacity: .3; } 40% { opacity: 1; } }
+
+/* ── Formulario ABM ── */
+.venc-form { max-width: 620px; }
+.venc-hint { font-size: 13.5px; font-weight: 600; color: var(--ink-2); margin: 4px 0 0; }
+.venc-producto-info {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  background: var(--app-bg); border: 1px solid var(--line);
+  border-radius: var(--radius-sm); padding: 12px 14px; margin: 16px 0;
+}
+.venc-producto-info__codigo { font-size: 12.5px; font-weight: 800; color: var(--ink-3); }
+.venc-producto-info__desc { font-size: 14.5px; font-weight: 700; color: var(--ink); flex: 1; min-width: 140px; }
+.venc-producto-info__clear {
+  appearance: none; border: 1.5px solid var(--line-2); background: var(--surface);
+  color: var(--ink-2); font: inherit; font-size: 12.5px; font-weight: 700;
+  padding: 7px 12px; border-radius: 9px; cursor: pointer;
+}
+.venc-producto-info__clear:hover { background: #FAF7F4; }
+.venc-msg--ok { color: var(--alta-ink); background: var(--alta-bg); }
+
+/* ── Ver Vencimientos: header limpio (título + buscador + fila de acciones) ── */
+.venc-header { max-width: 760px; margin: 0 auto; padding: 28px 20px 18px; text-align: center; }
+.venc-header__title { font-size: 26px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); margin: 0 0 18px; }
+
+.venc-searchbar {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--surface);
+  border: 1.5px solid var(--line-2);
+  border-radius: 999px;
+  padding: 0 20px;
+  box-shadow: var(--shadow);
+  transition: border-color .15s var(--ease), box-shadow .15s var(--ease);
+}
+.venc-searchbar:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+.venc-searchbar__ico { color: var(--ink-3); flex-shrink: 0; display: flex; }
+.venc-searchbar input { flex: 1; border: none; outline: none; background: transparent; font: inherit; font-size: 15.5px; font-weight: 500; color: var(--ink); padding: 15px 0; }
+.venc-searchbar input::placeholder { color: var(--ink-3); }
+
+.venc-toolbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; text-align: left; }
+.venc-toolbar-row__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.venc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.venc-chip {
+  appearance: none; border: 1.5px solid var(--line-2); background: var(--surface);
+  color: var(--ink); font: inherit; font-size: 12px; font-weight: 800; white-space: nowrap;
+  text-transform: uppercase; letter-spacing: .03em;
+  padding: 9px 16px; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: background .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
+}
+.venc-chip__dot { width: 8px; height: 8px; border-radius: 50%; background: #F5A623; flex-shrink: 0; }
+.venc-chip--activo { background: #FFF6E9; color: #B4530A; border-color: #F5C98E; }
+
+.venc-action-btn {
+  appearance: none; border: 1.5px solid var(--line-2); background: var(--surface);
+  color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 700;
+  padding: 10px 16px; border-radius: var(--radius-sm); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: background .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
+}
+.venc-action-btn:hover { background: #FAF7F4; }
+.venc-action-btn--select { color: var(--mod-ink); border-color: #C7D7F5; }
+.venc-action-btn--select:hover { background: var(--mod-bg); }
+.venc-action-btn--activo { background: var(--mod-ink); color: #fff; border-color: var(--mod-ink); }
+.venc-action-btn--activo:hover { background: #17369E; }
+
+/* ── Fecha de vencimiento (grande, coloreada según urgencia) ── */
+.venc-fecha { font-size: 18px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
+.venc-fecha--vencido { color: #7F1D1D; }
+.venc-fecha--rojo { color: var(--baja-ink); }
+.venc-fecha--naranja { color: #B4530A; }
+.venc-fecha--verde { color: var(--alta-ink); }
+
+/* ── Días restantes / transcurridos ── */
+.venc-dias { font-size: 12px; font-weight: 700; color: var(--ink-2); margin-top: 2px; white-space: nowrap; }
+.venc-dias--vencido { color: #7F1D1D; font-weight: 800; }
+.venc-dias--rojo { color: var(--baja-ink); }
+.venc-dias--naranja { color: #B4530A; }
+
+/* ── Cartel de alerta para productos ya vencidos ── */
+.venc-alert {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: #7F1D1D; color: #fff;
+  font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em;
+  padding: 3px 9px; border-radius: 6px; white-space: nowrap;
+  margin-left: 8px; vertical-align: middle;
+}
+.ccard > .venc-alert { display: flex; width: fit-content; margin: 0 0 10px; }
+
+/* ── Caja/fila de producto sombreada según urgencia ── */
+.venc-card--vencido { background: #FEE2E2; border-color: #FCA5A5; border-width: 2px; }
+.venc-card--rojo { background: var(--baja-bg); border-color: #F0C6C0; }
+.venc-card--naranja { background: #FFF1DB; border-color: #F5C98E; }
+.venc-card--verde { background: var(--alta-bg); border-color: #86EFAC; }
+.table tbody tr.venc-tr--vencido { background: #FEE2E2; }
+.table tbody tr.venc-tr--vencido:hover { background: #FCC9C9; }
+.table tbody tr.venc-tr--rojo { background: var(--baja-bg); }
+.table tbody tr.venc-tr--rojo:hover { background: #FBE0DC; }
+.table tbody tr.venc-tr--naranja { background: #FFF1DB; }
+.table tbody tr.venc-tr--naranja:hover { background: #FFE8C4; }
+.table tbody tr.venc-tr--verde { background: var(--alta-bg); }
+.table tbody tr.venc-tr--verde:hover { background: #D1FAE5; }
+
+/* ── Selección para exportar ── */
+.venc-selbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--brand-soft); border: 1px solid #F3D3B4;
+  border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 14px;
+  font-size: 13.5px; font-weight: 700; color: var(--brand-ink);
+}
+.venc-check-inline {
+  display: flex; align-items: center; gap: 8px; margin-top: 10px;
+  font-size: 13px; font-weight: 700; color: var(--ink-2);
+}
+.ccard--sel { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft); cursor: pointer; }
+.table tbody tr.tr--sel { background: var(--brand-soft); }
+
+/* ── Contenedor exportable (fuera de pantalla, capturado con html-to-image) ── */
+.venc-export-offscreen { position: fixed; top: -9999px; left: -9999px; pointer-events: none; }
+.venc-export { background: #fff; padding: 28px 32px; width: 640px; font-family: "Montserrat", system-ui, sans-serif; }
+.venc-export__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.venc-export__title { font-size: 18px; font-weight: 800; color: var(--ink); margin: 0; }
+.venc-export__fecha { font-size: 13px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+.venc-export__table { width: 100%; border-collapse: collapse; }
+.venc-export__table th {
+  text-align: left; font-size: 11px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .04em; color: var(--ink-3); padding: 10px 12px; border-bottom: 1px solid var(--line);
+}
+.venc-export__table td { padding: 10px 12px; font-size: 13.5px; font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--line); }
+.venc-export__row--vencido { background: #FEE2E2; }
+.venc-export__row--rojo { background: var(--baja-bg); }
+.venc-export__row--naranja { background: #FFF1DB; }
+.venc-export__row--verde { background: var(--alta-bg); }
+.venc-export__fecha-venc { font-size: 15px; font-weight: 800; }
+.venc-export__dias { font-size: 11.5px; font-weight: 700; color: var(--ink-2); margin-top: 2px; }
+.venc-export__row--vencido .venc-export__fecha-venc,
+.venc-export__row--vencido .venc-export__dias { color: #7F1D1D; }
+.venc-export__row--rojo .venc-export__fecha-venc { color: var(--baja-ink); }
+.venc-export__row--naranja .venc-export__fecha-venc { color: #B4530A; }
+.venc-export__row--verde .venc-export__fecha-venc { color: var(--alta-ink); }

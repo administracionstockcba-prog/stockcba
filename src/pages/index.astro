@@ -1,0 +1,19 @@
+---
+// La raíz redirige al módulo de login, que según el rol envía a la
+// vista correspondiente (ver src/components/auth/LoginModule.tsx).
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stock Distribuciones</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta http-equiv="refresh" content="0; url=/login" />
+    <link rel="canonical" href="/login" />
+  </head>
+  <body>
+    <p>Redirigiendo al <a href="/login">acceso</a>…</p>
+    <script is:inline>window.location.replace("/login");</script>
+  </body>
+</html>

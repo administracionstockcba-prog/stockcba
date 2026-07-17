@@ -1,0 +1,29 @@
+---
+// Dashboard unificado: accesible para superadmin, administracion y deposito.
+// El gateo por rol y por módulo vive en AppDashboard (AuthGate) y
+// src/lib/permisos.ts. Si no hay sesión, redirige al login; si el rol
+// no tiene acceso al dashboard, a la vista de su rol.
+import AppDashboard from "../components/dashboard/AppDashboard";
+import "../styles/auth.css";
+import "../styles/clientes.css";
+import "../styles/vencimientos.css";
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stock Distribuciones — Dashboard</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/png" href="/img/stock_logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <AppDashboard client:load />
+  </body>
+</html>

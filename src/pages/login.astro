@@ -1,0 +1,24 @@
+---
+// Módulo de login independiente. Cualquier área protegida redirige
+// acá; tras autenticar, LoginModule envía a la vista del rol.
+import LoginModule from "../components/auth/LoginModule";
+import "../styles/auth.css";
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stock Distribuciones — Acceso</title>
+    <meta name="robots" content="noindex, nofollow" />
+GET http://localhost:3000/img/stock_favicon.svg 404 (Not Found)    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <LoginModule client:load titulo="Acceso" />
+  </body>
+</html>

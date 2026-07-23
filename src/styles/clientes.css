@@ -488,6 +488,11 @@ body {
 
 .count-pill { font-size: 13px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
 
+/* Leyenda de colores del mapa de clientes (Ventas → Mapa) */
+.mapa-leyenda { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; font-size: 13px; color: var(--ink-2); }
+.mapa-leyenda__item { display: inline-flex; align-items: center; gap: 6px; }
+.mapa-leyenda__punto { width: 11px; height: 11px; border-radius: 50%; flex: none; }
+
 /* Módulo sin acceso: contenido difuminado + cartel superpuesto. */
 .modulo-bloqueado {
   position: relative;

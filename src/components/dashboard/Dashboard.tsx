@@ -18,14 +18,16 @@ import RechazosView from "../rechazos/RechazosView";
 import RechazoCargaForm from "../rechazos/RechazoCargaForm";
 import ReportesView from "../rechazos/ReportesView";
 import VencimientosView from "../vencimientos/VencimientosView";
+import VentasView from "../ventas/VentasView";
+import MapaView from "../ventas/MapaView";
 
 interface Props {
   perfil: Perfil;
   signOut: () => Promise<void>;
 }
 
-type Seccion = Condicion | "RECHAZOS" | "RECHAZOS_CARGA" | "REPORTES" | "VENC_ABM" | "VENC_VER";
-type GrupoId = "ADMINISTRACION" | "DEPOSITO";
+type Seccion = Condicion | "RECHAZOS" | "RECHAZOS_CARGA" | "REPORTES" | "VENC_ABM" | "VENC_VER" | "VENTAS" | "VENTAS_MAPA";
+type GrupoId = "ADMINISTRACION" | "DEPOSITO" | "VENTAS";
 
 const SECCION_A_MODULO: Record<Seccion, Modulo> = {
   ALTA: "ALTA",
@@ -36,6 +38,8 @@ const SECCION_A_MODULO: Record<Seccion, Modulo> = {
   REPORTES: "RECHAZOS",
   VENC_ABM: "VENCIMIENTOS",
   VENC_VER: "VENCIMIENTOS",
+  VENTAS: "VENTAS",
+  VENTAS_MAPA: "VENTAS",
 };
 
 const TITULO_SECCION: Record<Seccion, string> = {
@@ -47,6 +51,8 @@ const TITULO_SECCION: Record<Seccion, string> = {
   REPORTES: "Reportes",
   VENC_ABM: "Cargar vencimientos",
   VENC_VER: "Lista de vencimientos",
+  VENTAS: "Ventas",
+  VENTAS_MAPA: "Mapa de clientes",
 };
 
 const ICONO_COND: Record<Condicion, ReactNode> = {
@@ -189,6 +195,28 @@ export default function Dashboard({ perfil, signOut }: Props) {
           </div>
         )}
 
+        <button
+          type="button"
+          className="nav-group__head"
+          aria-expanded={grupoAbierto === "VENTAS"}
+          onClick={() => alternarGrupo("VENTAS")}
+        >
+          Ventas
+          <span className={`nav-group__chev${grupoAbierto === "VENTAS" ? " nav-group__chev--open" : ""}`}><IconChevron /></span>
+        </button>
+        {grupoAbierto === "VENTAS" && (
+          <div className="nav-group__items">
+            <button className="nav-item" aria-current={seccion === "VENTAS"} onClick={() => cambiarSeccion("VENTAS")}>
+              <span className="nav-item__ico"><IconGrid /></span>
+              <span className="nav-item__txt">Vendedor / Repartidor</span>
+            </button>
+            <button className="nav-item" aria-current={seccion === "VENTAS_MAPA"} onClick={() => cambiarSeccion("VENTAS_MAPA")}>
+              <span className="nav-item__ico"><IconMapPin /></span>
+              <span className="nav-item__txt">Mapa de clientes</span>
+            </button>
+          </div>
+        )}
+
         <div className="side__spacer" />
         <div className="side__foot">
           <a className="nav-item" href="/altacliente">
@@ -228,6 +256,10 @@ export default function Dashboard({ perfil, signOut }: Props) {
           <ReportesView />
         ) : seccion === "VENC_ABM" || seccion === "VENC_VER" ? (
           <VencimientosView vista={seccion === "VENC_ABM" ? "ABM" : "VER"} />
+        ) : seccion === "VENTAS" ? (
+          <VentasView />
+        ) : seccion === "VENTAS_MAPA" ? (
+          <MapaView />
         ) : (
           <SolicitudesView
             perfil={perfil}
@@ -288,6 +320,9 @@ function IconClose() {
 }
 function IconGrid() {
   return <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg>;
+}
+function IconMapPin() {
+  return <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>;
 }
 function IconChevron() {
   return <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>;

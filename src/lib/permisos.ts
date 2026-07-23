@@ -8,13 +8,13 @@
 // ─────────────────────────────────────────────────────────────
 import type { Rol } from "./roles";
 
-export const MODULOS = ["ALTA", "BAJA", "MODIFICACION", "RECHAZOS", "VENCIMIENTOS"] as const;
+export const MODULOS = ["ALTA", "BAJA", "MODIFICACION", "RECHAZOS", "VENCIMIENTOS", "VENTAS"] as const;
 export type Modulo = (typeof MODULOS)[number];
 
 /** Módulos visibles/operables por rol. */
 export const MODULOS_POR_ROL: Record<Rol, Modulo[]> = {
-  superadmin: ["ALTA", "BAJA", "MODIFICACION", "RECHAZOS", "VENCIMIENTOS"],
-  administracion: ["ALTA", "BAJA", "MODIFICACION", "RECHAZOS"],
+  superadmin: ["ALTA", "BAJA", "MODIFICACION", "RECHAZOS", "VENCIMIENTOS", "VENTAS"],
+  administracion: ["ALTA", "BAJA", "MODIFICACION", "RECHAZOS", "VENTAS"],
   deposito: ["RECHAZOS", "VENCIMIENTOS"],
 };
 

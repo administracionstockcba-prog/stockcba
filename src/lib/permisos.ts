@@ -16,6 +16,7 @@ export const MODULOS_POR_ROL: Record<Rol, Modulo[]> = {
   superadmin: ["ALTA", "BAJA", "MODIFICACION", "RECHAZOS", "VENCIMIENTOS", "VENTAS"],
   administracion: ["ALTA", "BAJA", "MODIFICACION", "RECHAZOS", "VENTAS"],
   deposito: ["RECHAZOS", "VENCIMIENTOS"],
+  ventas: ["RECHAZOS", "VENCIMIENTOS", "VENTAS"],
 };
 
 export function tieneAcceso(rol: Rol, modulo: Modulo): boolean {

@@ -47,11 +47,14 @@ export function useAuth(): AuthState {
         perfilCargadoParaRef.current = null;
         return;
       }
-      const { data } = await supabaseClient
+      const { data, error } = await supabaseClient
         .from("usuarios")
         .select("usuario, rol")
         .eq("id", s.user.id)
         .single();
+      if (error) {
+        console.error("Error al traer el perfil de usuarios:", error.message, error);
+      }
       if (activo) setPerfil((data as Perfil | null) ?? null);
       perfilCargadoParaRef.current = s.user.id;
     }
